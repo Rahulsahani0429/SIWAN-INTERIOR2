@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
-import { heroSlides, trustItems, services, projects, steps, galleryItems, testimonials } from '../data';
+import { businessInfo, heroSlides, trustItems, trustStats, aboutTrustPoints, services, projects, steps } from '../data';
 
 export default function Home() {
   const [current, setCurrent] = useState(0);
@@ -25,23 +25,22 @@ export default function Home() {
         <div className="hero-content-wrapper">
           <motion.div className="hero-content" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}>
             <div className="hero-badge">
-              <span className="star">★</span> 5.0 Rating &nbsp;|&nbsp; 7+ Reviews
+              <span className="star">★</span> 5.0 Google Rating &nbsp;|&nbsp; 7+ Positive Reviews
             </div>
-            <h1 className="hero-title">Transform Your Space With <span className="text-highlight">Premium</span> Interior <span className="text-highlight">Designs</span></h1>
-            <p className="hero-sub">SIWAN INTERIOR provides premium wallpaper installation, decorative wall designs, PVC wall panels, elegant ceiling concepts, and luxury interior finishing services for homes, offices, and commercial spaces in Siwan.</p>
+            <h1 className="hero-title">Premium Interior Design & Wallpaper Solutions in <span className="text-highlight">Siwan</span></h1>
+            <p className="hero-sub">Transform your home, office, and commercial spaces with modern interior designs, luxury wallpapers, elegant wall decor, and premium finishing services.</p>
           </motion.div>
           <motion.div className="hero-bottom-content" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="hero-trust-line">
-              <span>✔ Modern Wallpaper Designs</span>
-              <span>✔ Premium Interior Solutions</span>
-              <span>✔ Elegant Wall Decoration</span>
-              <span>✔ Professional Finishing</span>
-              <span>✔ Trusted Interior Store In Siwan</span>
-            </div>
             <div className="hero-btns">
-              <a href="tel:08437467458" className="btn-primary">Call Now</a>
+              <a href={`tel:${businessInfo.tel}`} className="btn-primary">Call Now</a>
               <Link to="/contact" className="btn-outline">Get Free Consultation</Link>
-              <Link to="/contact" className="btn-outline">Visit Store</Link>
+              <a href={businessInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline">WhatsApp Inquiry</a>
+            </div>
+            <div className="hero-trust-line">
+              <span>★ 5.0 Google Rating</span>
+              <span>★ 7+ Positive Reviews</span>
+              <span>★ Premium Interior Solutions</span>
+              <span>★ Same-Day Delivery</span>
             </div>
           </motion.div>
         </div>
@@ -68,15 +67,20 @@ export default function Home() {
           <div>
             <Reveal><div className="section-tag">About Us</div></Reveal>
             <Reveal delay={0.1}>
-              <h2 className="section-title">Elegant <span className="text-highlight-gradient">Interior & Wallpaper</span> Experiences in Siwan, Bihar</h2>
+              <h2 className="section-title">Crafting <span className="text-highlight-gradient">Beautiful Interior</span> Spaces</h2>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="about-body">SIWAN INTERIOR is a trusted interior and wallpaper design business in Siwan, Bihar, offering premium interior solutions for homes, offices, showrooms, and commercial spaces. We specialize in modern wallpaper installation, decorative wall concepts, elegant ceiling designs, and high-quality finishing work.</p>
-              <p className="about-body" style={{ marginTop: '1rem' }}>Our goal is to transform ordinary spaces into stylish modern interiors using premium materials, creative design concepts, and professional craftsmanship.</p>
+              <p className="about-body">SIWAN INTERIOR provides premium interior decoration services with modern design concepts, stylish wallpapers, elegant wall treatments, and high-quality finishing work.</p>
+              <p className="about-body" style={{ marginTop: '1rem' }}>We create visually attractive and comfortable spaces for homes, offices, shops, and commercial interiors with elegant finishing and premium quality materials.</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', marginTop: '1.5rem' }}>
+                {aboutTrustPoints.map(point => (
+                  <span key={point} style={{ fontSize: '0.86rem', color: '#444', background: 'white', borderRadius: '999px', padding: '0.55rem 0.9rem', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>✓ {point}</span>
+                ))}
+              </div>
             </Reveal>
             <Reveal delay={0.3}>
               <div className="about-stats">
-                {[['5.0★', 'Google Rating'], ['7+', 'Positive Reviews'], ['Premium', 'Quality Materials'], ['Trusted', 'Interior Store']].map(([num, label]) => (
+                {trustStats.map(({ num, label }) => (
                   <div key={label} className="stat-card">
                     <div className="stat-num">{num}</div>
                     <div className="stat-label">{label}</div>
@@ -109,6 +113,7 @@ export default function Home() {
                 <div className="service-body">
                   <div className="service-num">{s.num}</div>
                   <div className="service-name">{s.name}</div>
+                  <p style={{ color: '#666', fontSize: '0.85rem', lineHeight: '1.55', marginTop: '0.7rem' }}>{s.desc}</p>
                   <div className="service-icon-circle">{s.icon}</div>
                 </div>
               </div>
@@ -116,7 +121,7 @@ export default function Home() {
           ))}
         </div>
         <div style={{ textAlign: 'center' }}>
-          <Link to="/services" className="view-all-btn">▼ View All Services</Link>
+          <Link to="/services" className="view-all-btn">View All Services</Link>
         </div>
       </section>
 
@@ -125,7 +130,7 @@ export default function Home() {
         <div style={{ textAlign: 'center' }}>
           <Reveal><div className="section-tag">Portfolio</div></Reveal>
           <Reveal delay={0.1}><h2 className="section-title">Featured <span className="text-highlight">Design Showcase</span></h2></Reveal>
-          <Reveal delay={0.2}><p className="section-sub" style={{ margin: '0 auto 1rem' }}>Discover how we turn visions into captivating realities, one space at a time.</p></Reveal>
+          <Reveal delay={0.2}><p className="section-sub" style={{ margin: '0 auto 1rem' }}>Explore premium wallpaper, wall decor, PVC panel, ceiling, office, and home interior work crafted for modern spaces.</p></Reveal>
         </div>
         <div className="projects-grid">
           {projects.slice(0, 6).map((p, i) => (
@@ -173,7 +178,7 @@ export default function Home() {
                   <div className="cta-brand-icon">SI</div>
                   <div className="cta-brand-text">
                     <span>SIWAN INTERIOR</span>
-                    <span>Premium Interior & Wallpaper Solutions</span>
+                    <span>Interior Design • Wallpaper Store • Interior Decoration</span>
                   </div>
                 </div>
                 <h2 className="cta-heading">
@@ -181,15 +186,16 @@ export default function Home() {
                   <span className="text-highlight-gradient">Dream Space?</span>
                 </h2>
                 <div className="cta-divider" />
-                <p className="cta-para">Connect with SIWAN INTERIOR for premium wallpaper installation, decorative wall designs, PVC panel work, ceiling concepts, and elegant finishing services in Siwan, Bihar.</p>
+                <p className="cta-para">Connect with SIWAN INTERIOR for modern interior design, luxury wallpaper installation, wall decor, PVC panel design, decorative frames, and superb finishing in Siwan.</p>
               </div>
               <div className="cta-btns">
-                <Link to="/contact" className="btn-emerald">📅 Book Consultation</Link>
-                <a href="tel:08437467458" className="btn-glass">📞 Call 084374 67458</a>
+                <Link to="/contact" className="btn-emerald">Get Free Consultation</Link>
+                <a href={`tel:${businessInfo.tel}`} className="btn-glass">Call {businessInfo.phone}</a>
+                <a href={businessInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-glass">WhatsApp Inquiry</a>
               </div>
             </div>
             <div className="cta-right">
-              <img src="/cta-villa.png" alt="Luxury Villa" className="cta-right-img" />
+              <img src="/cta-villa.png" alt="Luxury interior design" className="cta-right-img" />
             </div>
           </div>
         </Reveal>

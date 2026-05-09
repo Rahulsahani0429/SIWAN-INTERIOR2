@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
-import { pageBanners } from '../data';
+import { businessInfo, pageBanners } from '../data';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', type: '', message: '' });
@@ -14,26 +14,26 @@ export default function Contact() {
   };
 
   const infoItems = [
-    { icon: '📞', label: 'Phone', val: '084374 67458' },
-    { icon: '📍', label: 'Location', val: 'Basantpur Rd, Opposite Nursary, Siwan, Bihar 841226' },
-    { icon: '🕘', label: 'Opening Hours', val: '9:00 AM - 7:00 PM' },
-    { icon: '⭐', label: 'Rating', val: '5.0 ★ | 7 Google Reviews' },
-    { icon: '🚚', label: 'Delivery', val: 'Offers same-day delivery' },
+    { icon: '☎', label: 'Phone', val: businessInfo.phone },
+    { icon: '⌖', label: 'Location', val: businessInfo.address },
+    { icon: '◷', label: 'Business Hours', val: businessInfo.hours },
+    { icon: '★', label: 'Rating', val: '5.0 Google Rating | 7+ Positive Reviews' },
+    { icon: '✓', label: 'Delivery', val: 'Same-Day Delivery Available' },
   ];
 
   return (
     <div className="page-wrapper">
-      <PageBanner 
+      <PageBanner
         slides={pageBanners.contact}
-        title="Get In Touch"
+        title="Contact SIWAN INTERIOR"
         subtitle="Contact Us"
-        description="We would love to hear from you. Let's discuss your next dream project."
+        description="Call, WhatsApp, or visit us for premium interior design, wallpaper, wall decor, and finishing services in Siwan."
         pageName="Contact"
       />
 
       <section className="contact" style={{ paddingTop: '4rem' }}>
         <Reveal><div className="section-tag" style={{ textAlign: 'center' }}>Connect</div></Reveal>
-        <Reveal delay={0.1}><h2 className="section-title">Start Your <span className="text-highlight-gradient">Project</span> With Us</h2></Reveal>
+        <Reveal delay={0.1}><h2 className="section-title">Start Your <span className="text-highlight-gradient">Interior Project</span> With Us</h2></Reveal>
 
         <Reveal delay={0.15} y={30}>
           <div className="contact-3col">
@@ -45,7 +45,7 @@ export default function Contact() {
               <div className="cl-logo">
                 <div className="cl-logo-icon">SI</div>
                 <div className="cl-logo-name">SIWAN<br />INTERIOR</div>
-                <div className="cl-logo-sub">Interior · Wallpaper · PVC Panels</div>
+                <div className="cl-logo-sub">Interior • Wallpaper • Decoration</div>
               </div>
               {infoItems.map(item => (
                 <div key={item.label} className="cl-item">
@@ -56,6 +56,11 @@ export default function Contact() {
                   </div>
                 </div>
               ))}
+              <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.4rem' }}>
+                <a href={`tel:${businessInfo.tel}`} className="btn-primary" style={{ textAlign: 'center', padding: '0.75rem 1rem' }}>Call Now</a>
+                <a href={businessInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ textAlign: 'center', padding: '0.75rem 1rem' }}>WhatsApp Inquiry</a>
+                <a href={businessInfo.directions} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ textAlign: 'center', padding: '0.75rem 1rem' }}>Get Direction</a>
+              </div>
             </div>
 
             {/* CENTER OFFICE IMAGE */}
@@ -67,8 +72,8 @@ export default function Contact() {
             {/* RIGHT FORM PANEL */}
             <div className="contact-right">
               <div>
-                <div className="cr-heading">Get In Touch</div>
-                <div className="cr-title">Start Your <span className="text-highlight">Project</span><br />With Us</div>
+                <div className="cr-heading">Get Free Consultation</div>
+                <div className="cr-title">Start Your <span className="text-highlight">Interior</span><br />Project With Us</div>
               </div>
               <form onSubmit={handleSubmit}>
                 <div className="form-row">
@@ -89,19 +94,22 @@ export default function Contact() {
                   <label>Project Type</label>
                   <select required value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
                     <option value="">Select Project Type</option>
-                    <option>Wallpaper Installation</option>
-                    <option>PVC Wall Panels</option>
-                    <option>Home Interior</option>
-                    <option>Office Interior</option>
-                    <option>Decorative Solutions</option>
-                    <option>Ceiling Design</option>
+                    <option>Luxury Wallpaper Installation</option>
+                    <option>Modern Interior Design</option>
+                    <option>Wall Decoration Solutions</option>
+                    <option>PVC Panel Design</option>
+                    <option>Office Interior Setup</option>
+                    <option>Home Interior Decoration</option>
+                    <option>Decorative Frame Installation</option>
+                    <option>False Ceiling Design</option>
+                    <option>Custom Wall Panels</option>
                   </select>
                 </div>
                 <div className="form-group">
                   <label>Message</label>
-                  <textarea placeholder="Tell us about your project..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
+                  <textarea placeholder="Tell us about your space..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
                 </div>
-                <button type="submit" className="submit-btn">{sent ? '✓ Message Sent!' : 'Send Message →'}</button>
+                <button type="submit" className="submit-btn">{sent ? '✓ Message Sent!' : 'Get Free Consultation →'}</button>
               </form>
 
               {/* MAP CARD */}
@@ -112,7 +120,7 @@ export default function Contact() {
                     <span>Siwan, Bihar</span>
                   </div>
                 </div>
-                <div className="map-card-label">📍 Basantpur Rd, Siwan, Bihar – 841226</div>
+                <div className="map-card-label">⌖ {businessInfo.address}</div>
               </div>
             </div>
           </div>

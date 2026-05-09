@@ -1,4 +1,3 @@
-import React from 'react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import { pageBanners, galleryItems } from '../data';

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { navLinks } from '../data';
+import { businessInfo, navLinks } from '../data';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar() {
@@ -36,32 +36,32 @@ export default function Navbar() {
             </Link>
           </li>
         ))}
-        <li><Link to="/contact" className="nav-cta">Contact Us</Link></li>
+        <li><a href={`tel:${businessInfo.tel}`} className="nav-cta">Call Now</a></li>
       </ul>
       <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
         <span /><span /><span />
       </div>
       <AnimatePresence>
         {menuOpen && (
-          <motion.div 
+          <motion.div
             className="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <button className="menu-close" onClick={() => setMenuOpen(false)}>✕</button>
+            <button className="menu-close" onClick={() => setMenuOpen(false)}>×</button>
             {navLinks.map(link => (
-              <Link 
-                key={link.name} 
-                to={link.path} 
+              <Link
+                key={link.name}
+                to={link.path}
                 onClick={() => setMenuOpen(false)}
                 className={location.pathname === link.path ? 'active' : ''}
               >
                 {link.name}
               </Link>
             ))}
-            <Link to="/contact" className="btn-primary contact-btn" onClick={() => setMenuOpen(false)}>Contact Us</Link>
+            <a href={`tel:${businessInfo.tel}`} className="btn-primary contact-btn" onClick={() => setMenuOpen(false)}>Call Now</a>
           </motion.div>
         )}
       </AnimatePresence>

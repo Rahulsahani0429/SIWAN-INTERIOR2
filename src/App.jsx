@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
@@ -10,6 +10,7 @@ import Projects from './pages/Projects';
 import Gallery from './pages/Gallery';
 import Reviews from './pages/Reviews';
 import Contact from './pages/Contact';
+import { businessInfo } from './data';
 
 import './index.css';
 import './App.css';
@@ -44,7 +45,7 @@ export default function App() {
 
       <a
         className="whatsapp-btn"
-        href="https://wa.me/918437467458"
+        href={businessInfo.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

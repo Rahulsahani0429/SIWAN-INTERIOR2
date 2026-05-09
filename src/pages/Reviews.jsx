@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
@@ -17,11 +17,11 @@ export default function Reviews() {
 
   return (
     <div className="page-wrapper">
-      <PageBanner 
+      <PageBanner
         slides={pageBanners.reviews}
-        title="Client Testimonials"
-        subtitle="What People Say"
-        description="Read about the experiences of our clients and discover why we are the top choice for interior and wallpaper design."
+        title="What Customers Say About Us"
+        subtitle="Google Reviews"
+        description="Real customer feedback for SIWAN INTERIOR's finishing quality, service, frames, wallpapers, and friendly behaviour."
         pageName="Reviews"
       />
 
@@ -31,17 +31,18 @@ export default function Reviews() {
             <div className="rating-badge">
               <span className="stars">★★★★★</span>
               <span className="score">5.0</span>
-              <span className="count">| 7 Google Reviews</span>
+              <span className="count">| 7+ Positive Reviews</span>
             </div>
           </Reveal>
           <Reveal delay={0.1}><div className="section-tag">Testimonials</div></Reveal>
-          <Reveal delay={0.15}><h2 className="section-title"><span className="text-highlight-underline">Trusted</span> by Clients</h2></Reveal>
+          <Reveal delay={0.15}><h2 className="section-title">What Customers <span className="text-highlight-underline">Say About Us</span></h2></Reveal>
+          <Reveal delay={0.2}><p className="section-sub" style={{ margin: '0 auto' }}>5.0 Google Rating from Happy Customers</p></Reveal>
         </div>
-        
+
         <div className="testimonial-slider" style={{ marginBottom: '5rem' }}>
           <AnimatePresence mode="wait">
             <motion.div key={idx} className="testimonial-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
-              <p className="testimonial-text">{t.text}</p>
+              <p className="testimonial-text">“{t.text}”</p>
               <div className="testimonial-author">
                 <div className="author-avatar">{t.name[0]}</div>
                 <div>
@@ -61,17 +62,17 @@ export default function Reviews() {
         {/* GOOGLE REVIEW STYLE CARDS */}
         <Reveal delay={0.2}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>
-            {testimonials.slice(0, 3).map((test, i) => (
+            {testimonials.map((test, i) => (
               <div key={i} style={{ background: 'white', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>{test.name[0]}</div>
                   <div>
                     <div style={{ fontWeight: 'bold', fontSize: '0.9rem' }}>{test.name}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#888' }}>1 week ago</div>
+                    <div style={{ fontSize: '0.8rem', color: '#888' }}>Google Review</div>
                   </div>
                 </div>
                 <div style={{ color: '#f5c842', marginBottom: '0.5rem', letterSpacing: '2px' }}>★★★★★</div>
-                <p style={{ color: '#555', fontSize: '0.9rem', lineHeight: '1.6' }}>{test.text}</p>
+                <p style={{ color: '#555', fontSize: '0.9rem', lineHeight: '1.6' }}>“{test.text}”</p>
               </div>
             ))}
           </div>
@@ -79,7 +80,7 @@ export default function Reviews() {
 
         <Reveal delay={0.4}>
           <div style={{ textAlign: 'center', marginTop: '4rem' }}>
-            <Link to="/contact" className="btn-primary">Become Our Next Happy Client</Link>
+            <Link to="/contact" className="btn-primary">Get Free Consultation</Link>
           </div>
         </Reveal>
       </section>

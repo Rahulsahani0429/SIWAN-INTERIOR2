@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import { pageBanners, projects } from '../data';
@@ -52,7 +52,7 @@ export default function Projects() {
 
         <motion.div layout className="projects-grid">
           <AnimatePresence>
-            {filteredProjects.map((p, i) => (
+            {filteredProjects.map((p) => (
               <motion.div 
                 key={p.title} 
                 layout
